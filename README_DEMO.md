@@ -1,21 +1,12 @@
-# PT-007: Academic demonstration guide
+# Demonstration guide
 
-PT-007 processes uploaded civilian aerial video with YOLO11n, temporary object tracking, a configurable simulated review zone, persistent SQLite event history, and exportable evidence. It does not determine hostility or make autonomous decisions.
+1. Run `streamlit run app.py`.
+2. Choose **Upload file** and a short aerial clip.
+3. Keep the restricted zone on, enable the tripwire, and set prolonged presence to 2 seconds.
+4. Press **Start analysis** and watch boxes change colour as events are raised.
+5. In the review queue, select an event to see its snapshot and reasons, then confirm or dismiss it.
+6. Download the annotated video and CSV files.
+7. For live input, choose **Camera** or **Network stream** and set a session length.
 
-## Install and run
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install ultralytics opencv-python streamlit pandas
-streamlit run app.py
-```
-
-Upload a short video and press **Start analysis**. Enable zone monitoring in the sidebar. The orange rectangle represents a simulated test zone. A deduplicated `zone_entry` event is recorded when a tracked object enters the zone. A `prolonged_presence` event is recorded when it stays longer than the selected threshold. Events remain available after Streamlit restarts and can be acknowledged by the operator.
-
-## Limitations
-
-* Tracking IDs are temporary associations and may change after occlusion.
-* Events can be noisy when detections flicker. They are prompts for human review only.
-* Video processing FPS is measured wall-clock throughput and differs from source FPS.
-* No ground-truth accuracy claim is made by the demonstration.
+Categories and priorities are rule-based suggestions. The operator decides what they mean.
+Military vehicle, soldier and firearm detection need extra trained weights in `models/`.

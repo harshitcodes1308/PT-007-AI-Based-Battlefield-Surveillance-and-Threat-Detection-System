@@ -6,3 +6,11 @@ runtime/
 data/*.sqlite
 *.pt
 *.pt.*.part
+models/
+runs/
+results/
+datasets/
+review_*/
+colab_kit.zip
+colab_upload/
+paper/
