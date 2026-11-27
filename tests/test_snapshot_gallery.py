@@ -13,9 +13,10 @@ import numpy as np
 # Allow ``python tests/test_snapshot_gallery.py`` from the project root.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from behaviour import BehaviourConfig
 from detection import Detection
 from event_store import EventStore
-from video_processor import VideoProcessor
+from video_processor import AnalysisSettings, VideoProcessor
 
 # ---------------------------------------------------------------------------
 # Project root (where video_processor.py lives) – snapshots land here.
@@ -97,9 +98,8 @@ def test_snapshot_image_created():
         VideoProcessor(StubDetector()).process(
             source,
             root / "out",
-            0.4,
-            zone=(0.2, 0.2, 0.8, 0.8),
-            prolonged_presence_seconds=0.5,
+            AnalysisSettings(confidence_threshold=0.4, zone=(0.2, 0.2, 0.8, 0.8),
+                             behaviour=BehaviourConfig(prolonged_seconds=0.5)),
             event_store=store,
             job_id=job_id,
             snapshot_dir=snap_dir,
@@ -124,9 +124,8 @@ def test_snapshot_path_persisted():
         VideoProcessor(StubDetector()).process(
             source,
             root / "out",
-            0.4,
-            zone=(0.2, 0.2, 0.8, 0.8),
-            prolonged_presence_seconds=0.5,
+            AnalysisSettings(confidence_threshold=0.4, zone=(0.2, 0.2, 0.8, 0.8),
+                             behaviour=BehaviourConfig(prolonged_seconds=0.5)),
             event_store=store,
             job_id=job_id,
             snapshot_dir=snap_dir,
@@ -155,9 +154,8 @@ def test_events_csv_has_snapshot_path():
         result = VideoProcessor(StubDetector()).process(
             source,
             root / "out",
-            0.4,
-            zone=(0.2, 0.2, 0.8, 0.8),
-            prolonged_presence_seconds=0.5,
+            AnalysisSettings(confidence_threshold=0.4, zone=(0.2, 0.2, 0.8, 0.8),
+                             behaviour=BehaviourConfig(prolonged_seconds=0.5)),
             event_store=store,
             job_id=job_id,
             snapshot_dir=snap_dir,

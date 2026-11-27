@@ -1,4 +1,5 @@
-ultralytics
-opencv-python
-streamlit
-pandas
+ultralytics>=8.4
+opencv-python>=4.10
+streamlit>=1.50
+pandas>=2.2
+numpy>=1.26
