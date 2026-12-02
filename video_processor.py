@@ -112,6 +112,24 @@ def _stored_path(path: Path) -> str:
     return str(resolved)
 
 
+def summarise_output(output_dir: Path) -> dict:
+    """Summarise a finished or interrupted run from the files it wrote."""
+    def table(name: str) -> pd.DataFrame:
+        path = Path(output_dir) / name
+        try:
+            return pd.read_csv(path) if path.is_file() and path.stat().st_size else pd.DataFrame()
+        except (pd.errors.EmptyDataError, pd.errors.ParserError):
+            return pd.DataFrame()
+
+    detections, events = table("detections.csv"), table("events.csv")
+    return {
+        "detections": len(detections),
+        "tracked": int(detections["track_id"].nunique()) if "track_id" in detections else 0,
+        "events": len(events),
+        "by_priority": events["priority"].value_counts().to_dict() if "priority" in events else {},
+    }
+
+
 class VideoProcessor:
     def __init__(self, detector: Detector) -> None:
         self.detector = detector

@@ -15,6 +15,7 @@ from detection import Detection, suppress_duplicates, tile_windows
 from evaluation import detection_metrics, load_visdrone, tracking_metrics
 from event_store import EventStore
 from threat import assess, should_alert
+from video_processor import summarise_output
 from tracking import CentroidTracker, MotionAppearanceTracker
 from zone_monitor import crosses_line
 
@@ -144,6 +145,17 @@ class Storage(unittest.TestCase):
             self.assertEqual(EventStore(path).list(status="dismissed")[0]["id"], 7)
             with self.assertRaises(ValueError):
                 store.set_status([7], "bogus")
+
+
+class Summary(unittest.TestCase):
+    def test_interrupted_run_is_summarised_from_its_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            self.assertEqual(summarise_output(folder), {"detections": 0, "tracked": 0, "events": 0, "by_priority": {}})
+            (folder / "detections.csv").write_text("frame_index,track_id\n0,1\n1,1\n1,2\n")
+            (folder / "events.csv").write_text("event_id,priority\n1,high\n2,medium\n3,high\n")
+            (folder / "empty.csv").write_text("")
+            self.assertEqual(summarise_output(folder), {"detections": 3, "tracked": 2, "events": 3, "by_priority": {"high": 2, "medium": 1}})
 
 
 class Metrics(unittest.TestCase):

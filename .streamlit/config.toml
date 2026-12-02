@@ -1,0 +1,20 @@
+# Flat dark theme with one accent colour. No gradients.
+[theme]
+base = "dark"
+primaryColor = "#6EA8FE"
+backgroundColor = "#0F1115"
+secondaryBackgroundColor = "#161A20"
+textColor = "#E6E8EB"
+borderColor = "#2A2F37"
+baseRadius = "small"
+font = "sans serif"
+
+[theme.sidebar]
+backgroundColor = "#12151A"
+secondaryBackgroundColor = "#1A1E25"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

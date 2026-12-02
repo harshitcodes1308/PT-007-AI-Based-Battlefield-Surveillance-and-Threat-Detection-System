@@ -73,6 +73,10 @@ streamlit run app.py
 
 Camera access on macOS requires allowing the terminal under System Settings, Privacy & Security, Camera.
 
+The dashboard has three views: **Analyse** (run a video, camera or stream, with a Stop button that keeps partial
+results), **Review** (confirm or dismiss events, with snapshots) and **Snapshots** (gallery). The flat dark theme is set
+in `.streamlit/config.toml`.
+
 ## Which objects can be detected
 
 The bundled `yolo11n.pt` is pretrained on COCO. With it the system monitors people, road vehicles, trains, aircraft, boats, knives and bags.
