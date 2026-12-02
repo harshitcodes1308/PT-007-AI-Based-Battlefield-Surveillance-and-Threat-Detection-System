@@ -155,6 +155,9 @@ This repository is an educational prototype for a college major project. Demonst
 
 Developed as a B.Tech major project at **IILM University, Greater Noida**.
 
+Team: Harshit Singh, Aryan Kumar Dubey, Anushree Singh and Hiya.  
+Guide: Dr. Kirti Shukla, School of Computer Science and Engineering.
+
 ## License
 
 Add the license selected by the project team before public distribution. Ultralytics and all third-party packages remain subject to their own licenses.
